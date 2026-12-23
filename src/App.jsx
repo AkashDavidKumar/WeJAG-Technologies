@@ -1,0 +1,121 @@
+import React, { Suspense, useCallback, useState } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { MainLayout } from './layouts/MainLayout';
+import { IntroVideoOverlay } from './components/IntroVideoOverlay';
+import { HomePage } from './pages/HomePage';
+import { useReducedMotion } from './hooks/useReducedMotion';
+
+// Code-split secondary routes
+const AboutPage = React.lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ServicesPage = React.lazy(() =>
+  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
+);
+const ProductsPage = React.lazy(() =>
+  import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage }))
+);
+const IndustriesPage = React.lazy(() =>
+  import('./pages/IndustriesPage').then((m) => ({ default: m.IndustriesPage }))
+);
+const ProjectsPage = React.lazy(() =>
+  import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage }))
+);
+const OurProcessPage = React.lazy(() =>
+  import('./pages/OurProcessPage').then((m) => ({ default: m.OurProcessPage }))
+);
+const ContactPage = React.lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const PrivacyPolicyPage = React.lazy(() =>
+  import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsPage = React.lazy(() =>
+  import('./pages/TermsPage').then((m) => ({ default: m.TermsPage }))
+);
+const CookiePolicyPage = React.lazy(() =>
+  import('./pages/CookiePolicyPage').then((m) => ({ default: m.CookiePolicyPage }))
+);
+const NotFoundPage = React.lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+
+const INTRO_SESSION_KEY = 'wejag_intro_seen';
+
+function PageLoader() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center bg-white">
+      <div className="flex items-center gap-3 text-sm font-medium text-[#53758A]">
+        <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#163A50]/20 border-t-[#FFA51F]" />
+        Loading...
+      </div>
+    </div>
+  );
+}
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  const prefersReducedMotion = useReducedMotion();
+
+  const pageTransition = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 8 },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: -8 },
+        transition: { duration: 0.22, ease: 'easeOut' },
+      };
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div key={location.pathname} {...pageTransition}>
+        <Suspense fallback={<PageLoader />}>
+          <Routes location={location}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/industries" element={<IndustriesPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/our-process" element={<OurProcessPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms-and-conditions" element={<TermsPage />} />
+            <Route path="/cookie-policy" element={<CookiePolicyPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+export default function App() {
+  const [showIntro, setShowIntro] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return !window.sessionStorage.getItem(INTRO_SESSION_KEY);
+    } catch {
+      return true;
+    }
+  });
+
+  const handleIntroComplete = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+    setShowIntro(false);
+  }, []);
+
+  return (
+    <BrowserRouter>
+      <IntroVideoOverlay isOpen={showIntro} onComplete={handleIntroComplete} />
+      <MainLayout>
+        <AnimatedRoutes />
+      </MainLayout>
+    </BrowserRouter>
+  );
+}

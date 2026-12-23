@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    color: #111820;
+    background-color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FFA51F;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFA51F] px-6 py-3.5 text-sm font-semibold text-[#111820] shadow-glow-orange transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ff9800] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#163A50]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#163A50] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#163A50] hover:bg-[#EAF1F5]/70 active:translate-y-0;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFA51F] hover:bg-white/15;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-[#163A50]/10 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#163A50]/25 hover:shadow-card-hover;
+  }
+
+  .badge-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-[#163A50]/15 bg-[#EAF1F5] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#163A50];
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EAF1F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #53758A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #163A50;
+}
