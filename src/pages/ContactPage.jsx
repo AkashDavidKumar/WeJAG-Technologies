@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, Loader2, Mail, Send, ShieldCheck } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { Reveal } from '../components/Reveal';
 import { SERVICES } from '../data/siteData';
 import { useSEO } from '../hooks/useSEO';
 
@@ -19,7 +20,7 @@ const INITIAL_STATE = {
   service: SERVICE_OPTIONS[0],
   subject: '',
   message: '',
-  website: '', // Honeypot field
+  website: '',
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -35,7 +36,7 @@ export function ContactPage() {
   const [status, setStatus] = useState({ type: 'idle', message: '' });
 
   useSEO({
-    title: isDetailed ? "Let's Talk" : 'Contact Us',
+    title: isDetailed ? 'Get Started' : 'Contact Us',
     description:
       'Get in touch with WeJAG Technologies to discuss your website, mobile app, custom software, AI automation, or IT infrastructure project.',
     path: '/contact',
@@ -145,7 +146,7 @@ export function ContactPage() {
   return (
     <>
       <PageHeader
-        badge={isDetailed ? "Let's Talk" : 'Contact Us'}
+        badge={isDetailed ? 'Get Started' : 'Contact Us'}
         title={
           isDetailed
             ? "Let's Talk About Your Next Digital Solution."
@@ -156,74 +157,71 @@ export function ContactPage() {
             ? 'Share your project requirements, preferred service, and contact details so our team can review your enquiry.'
             : 'Send us a quick message with your name, email, and enquiry details.'
         }
-        breadcrumb={isDetailed ? "Let's Talk" : 'Contact'}
+        breadcrumb={isDetailed ? 'Get Started' : 'Contact'}
       />
 
       <section className="section-padding bg-white">
         <div className="container-page grid gap-12 lg:grid-cols-12">
-          {/* Left Info Column */}
-          <div className="lg:col-span-5">
-            <h2 className="text-2xl font-bold text-[#163A50]">Start a Conversation</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#53758A]">
+          <Reveal className="lg:col-span-5">
+            <h2 className="text-2xl font-bold text-[#1A1E24]">Start a Conversation</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
               Share what you are looking to build, automate, or improve. Whether it is a new
               website, custom software, mobile application, or network setup, we are ready to listen.
             </p>
 
             <div className="mt-8 space-y-4">
-              <div className="rounded-2xl border border-[#163A50]/10 bg-[#EAF1F5]/55 p-5">
+              <div className="rounded-2xl border border-[#1B3B52]/10 bg-[#F8F9FA] p-5">
                 <div className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 text-[#FFA51F]" aria-hidden="true" />
-                  <h3 className="font-bold text-[#163A50]">Direct Enquiry</h3>
+                  <Mail className="h-5 w-5 text-[#F5A623]" aria-hidden="true" />
+                  <h3 className="font-bold text-[#1A1E24]">Direct Enquiry</h3>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#53758A]">
+                <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
                   Submissions from this form are sent directly to our team and trigger an automatic
                   acknowledgement email to your address.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#163A50]/10 bg-[#EAF1F5]/55 p-5">
+              <div className="rounded-2xl border border-[#1B3B52]/10 bg-[#F8F9FA] p-5">
                 <div className="flex items-center gap-3">
-                  <ShieldCheck className="h-5 w-5 text-[#163A50]" aria-hidden="true" />
-                  <h3 className="font-bold text-[#163A50]">Privacy &amp; Security</h3>
+                  <ShieldCheck className="h-5 w-5 text-[#1B3B52]" aria-hidden="true" />
+                  <h3 className="font-bold text-[#1A1E24]">Privacy &amp; Security</h3>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#53758A]">
+                <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
                   Your enquiry details are transmitted securely to handle your request and are not
                   stored in a public database.
                 </p>
               </div>
 
               {!isDetailed ? (
-                <p className="pt-2 text-xs text-[#53758A]">
+                <p className="pt-2 text-xs text-[#64748B]">
                   Have a detailed project brief?{' '}
                   <Link
                     to="/contact?mode=detailed"
-                    className="font-semibold text-[#163A50] underline decoration-[#FFA51F] underline-offset-4 hover:text-[#FFA51F]"
+                    className="font-semibold text-[#1B3B52] underline decoration-[#F5A623] underline-offset-4 hover:text-[#F5A623]"
                   >
-                    Open full Let&apos;s Talk form
+                    Open full project enquiry form
                   </Link>
                 </p>
               ) : (
-                <p className="pt-2 text-xs text-[#53758A]">
+                <p className="pt-2 text-xs text-[#64748B]">
                   Prefer a quick message?{' '}
                   <Link
                     to="/contact"
-                    className="font-semibold text-[#163A50] underline decoration-[#FFA51F] underline-offset-4 hover:text-[#FFA51F]"
+                    className="font-semibold text-[#1B3B52] underline decoration-[#F5A623] underline-offset-4 hover:text-[#F5A623]"
                   >
                     Switch to quick Contact form
                   </Link>
                 </p>
               )}
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right Form Column */}
-          <div className="lg:col-span-7">
+          <Reveal delay={0.1} className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-3xl border border-[#163A50]/10 bg-white p-6 shadow-card sm:p-8"
+              className="rounded-3xl border border-[#1B3B52]/10 bg-white p-6 shadow-card sm:p-8"
             >
-              {/* Honeypot field */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="website">Website</label>
                 <input
@@ -239,8 +237,8 @@ export function ContactPage() {
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="fullName" className="block text-xs font-semibold text-[#163A50]">
-                    Full Name <span className="text-[#FFA51F]">*</span>
+                  <label htmlFor="fullName" className="block text-xs font-semibold text-[#1A1E24]">
+                    Full Name <span className="text-[#F5A623]">*</span>
                   </label>
                   <input
                     id="fullName"
@@ -251,7 +249,7 @@ export function ContactPage() {
                     value={form.fullName}
                     onChange={handleChange}
                     placeholder="Your full name"
-                    className="mt-1.5 w-full rounded-xl border border-[#163A50]/20 bg-white px-4 py-2.5 text-sm text-[#111820] focus:border-[#FFA51F] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#1B3B52]/20 bg-white px-4 py-2.5 text-sm text-[#1A1E24] focus:border-[#F5A623] focus:outline-none"
                   />
                   {fieldErrors.fullName && (
                     <p className="mt-1 text-xs text-red-600">{fieldErrors.fullName}</p>
@@ -259,8 +257,8 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-xs font-semibold text-[#163A50]">
-                    Email Address <span className="text-[#FFA51F]">*</span>
+                  <label htmlFor="email" className="block text-xs font-semibold text-[#1A1E24]">
+                    Email Address <span className="text-[#F5A623]">*</span>
                   </label>
                   <input
                     id="email"
@@ -271,7 +269,7 @@ export function ContactPage() {
                     value={form.email}
                     onChange={handleChange}
                     placeholder="you@company.com"
-                    className="mt-1.5 w-full rounded-xl border border-[#163A50]/20 bg-white px-4 py-2.5 text-sm text-[#111820] focus:border-[#FFA51F] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#1B3B52]/20 bg-white px-4 py-2.5 text-sm text-[#1A1E24] focus:border-[#F5A623] focus:outline-none"
                   />
                   {fieldErrors.email && (
                     <p className="mt-1 text-xs text-red-600">{fieldErrors.email}</p>
@@ -281,9 +279,9 @@ export function ContactPage() {
                 {isDetailed && (
                   <>
                     <div>
-                      <label htmlFor="phone" className="block text-xs font-semibold text-[#163A50]">
+                      <label htmlFor="phone" className="block text-xs font-semibold text-[#1A1E24]">
                         Phone Number{' '}
-                        <span className="font-normal text-[#53758A]">(optional)</span>
+                        <span className="font-normal text-[#64748B]">(optional)</span>
                       </label>
                       <input
                         id="phone"
@@ -293,7 +291,7 @@ export function ContactPage() {
                         value={form.phone}
                         onChange={handleChange}
                         placeholder="+1 234 567 8900"
-                        className="mt-1.5 w-full rounded-xl border border-[#163A50]/20 bg-white px-4 py-2.5 text-sm text-[#111820] focus:border-[#FFA51F] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#1B3B52]/20 bg-white px-4 py-2.5 text-sm text-[#1A1E24] focus:border-[#F5A623] focus:outline-none"
                       />
                       {fieldErrors.phone && (
                         <p className="mt-1 text-xs text-red-600">{fieldErrors.phone}</p>
@@ -303,10 +301,10 @@ export function ContactPage() {
                     <div>
                       <label
                         htmlFor="company"
-                        className="block text-xs font-semibold text-[#163A50]"
+                        className="block text-xs font-semibold text-[#1A1E24]"
                       >
                         Company Name{' '}
-                        <span className="font-normal text-[#53758A]">(optional)</span>
+                        <span className="font-normal text-[#64748B]">(optional)</span>
                       </label>
                       <input
                         id="company"
@@ -316,7 +314,7 @@ export function ContactPage() {
                         value={form.company}
                         onChange={handleChange}
                         placeholder="Your organization"
-                        className="mt-1.5 w-full rounded-xl border border-[#163A50]/20 bg-white px-4 py-2.5 text-sm text-[#111820] focus:border-[#FFA51F] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#1B3B52]/20 bg-white px-4 py-2.5 text-sm text-[#1A1E24] focus:border-[#F5A623] focus:outline-none"
                       />
                       {fieldErrors.company && (
                         <p className="mt-1 text-xs text-red-600">{fieldErrors.company}</p>
@@ -329,8 +327,8 @@ export function ContactPage() {
               {isDetailed && (
                 <>
                   <div className="mt-5">
-                    <label htmlFor="service" className="block text-xs font-semibold text-[#163A50]">
-                      Service Interested In <span className="text-[#FFA51F]">*</span>
+                    <label htmlFor="service" className="block text-xs font-semibold text-[#1A1E24]">
+                      Service Interested In <span className="text-[#F5A623]">*</span>
                     </label>
                     <select
                       id="service"
@@ -338,7 +336,7 @@ export function ContactPage() {
                       required
                       value={form.service}
                       onChange={handleChange}
-                      className="mt-1.5 w-full rounded-xl border border-[#163A50]/20 bg-white px-4 py-2.5 text-sm text-[#111820] focus:border-[#FFA51F] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-[#1B3B52]/20 bg-white px-4 py-2.5 text-sm text-[#1A1E24] focus:border-[#F5A623] focus:outline-none"
                     >
                       {SERVICE_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -355,8 +353,8 @@ export function ContactPage() {
                   </div>
 
                   <div className="mt-5">
-                    <label htmlFor="subject" className="block text-xs font-semibold text-[#163A50]">
-                      Subject <span className="text-[#FFA51F]">*</span>
+                    <label htmlFor="subject" className="block text-xs font-semibold text-[#1A1E24]">
+                      Subject <span className="text-[#F5A623]">*</span>
                     </label>
                     <input
                       id="subject"
@@ -367,7 +365,7 @@ export function ContactPage() {
                       value={form.subject}
                       onChange={handleChange}
                       placeholder="Brief summary of your enquiry"
-                      className="mt-1.5 w-full rounded-xl border border-[#163A50]/20 bg-white px-4 py-2.5 text-sm text-[#111820] focus:border-[#FFA51F] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-[#1B3B52]/20 bg-white px-4 py-2.5 text-sm text-[#1A1E24] focus:border-[#F5A623] focus:outline-none"
                     />
                     {fieldErrors.subject && (
                       <p className="mt-1 text-xs text-red-600">{fieldErrors.subject}</p>
@@ -378,10 +376,10 @@ export function ContactPage() {
 
               <div className="mt-5">
                 <div className="flex items-center justify-between">
-                  <label htmlFor="message" className="block text-xs font-semibold text-[#163A50]">
-                    Message <span className="text-[#FFA51F]">*</span>
+                  <label htmlFor="message" className="block text-xs font-semibold text-[#1A1E24]">
+                    Message <span className="text-[#F5A623]">*</span>
                   </label>
-                  <span className="text-[11px] text-[#53758A]">
+                  <span className="text-[11px] text-[#64748B]">
                     {form.message.length} / 3000
                   </span>
                 </div>
@@ -394,7 +392,7 @@ export function ContactPage() {
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Tell us about your project, goals, or questions..."
-                  className="mt-1.5 w-full rounded-xl border border-[#163A50]/20 bg-white px-4 py-2.5 text-sm text-[#111820] focus:border-[#FFA51F] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#1B3B52]/20 bg-white px-4 py-2.5 text-sm text-[#1A1E24] focus:border-[#F5A623] focus:outline-none"
                 />
                 {fieldErrors.message && (
                   <p className="mt-1 text-xs text-red-600">{fieldErrors.message}</p>
@@ -441,7 +439,7 @@ export function ContactPage() {
                 </button>
               </div>
             </form>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

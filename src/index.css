@@ -2,12 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-primary-dark: #1B3B52;
+  --bg-primary-darker: #112737;
+  --bg-primary-lighter: #2E5670;
+  --accent-amber: #F5A623;
+  --accent-amber-hover: #E09112;
+  --surface-dark: #1A1E24;
+  --surface-light: #F8F9FA;
+  --surface-white: #FFFFFF;
+  --text-on-dark: #FFFFFF;
+  --text-muted-dark: #CBD5E1;
+  --text-on-light: #1A1E24;
+  --text-muted-light: #64748B;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
-    color: #111820;
-    background-color: #ffffff;
+    color: var(--text-on-light);
+    background-color: var(--surface-white);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -25,7 +40,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #FFA51F;
+    outline: 2px solid #F5A623;
     outline-offset: 2px;
   }
 }
@@ -40,23 +55,23 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFA51F] px-6 py-3.5 text-sm font-semibold text-[#111820] shadow-glow-orange transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ff9800] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#F5A623] px-6 py-3.5 text-sm font-bold text-[#1A1E24] shadow-glow-amber transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E09112] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#163A50]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#163A50] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#163A50] hover:bg-[#EAF1F5]/70 active:translate-y-0;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#1B3B52]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#1B3B52] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B3B52] hover:bg-[#F8F9FA] active:translate-y-0;
   }
 
   .btn-outline-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFA51F] hover:bg-white/15;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white bg-transparent px-6 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:border-[#F5A623];
   }
 
   .card-surface {
-    @apply rounded-2xl border border-[#163A50]/10 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#163A50]/25 hover:shadow-card-hover;
+    @apply rounded-2xl border border-[#1B3B52]/10 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#1B3B52]/25 hover:shadow-card-hover;
   }
 
   .badge-pill {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-[#163A50]/15 bg-[#EAF1F5] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#163A50];
+    @apply inline-flex items-center gap-1.5 rounded-full border border-[#1B3B52]/15 bg-[#F8F9FA] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1B3B52];
   }
 }
 
@@ -66,14 +81,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #EAF1F5;
+  background: #F8F9FA;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #53758A;
+  background: #2E5670;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #163A50;
+  background: #1B3B52;
 }

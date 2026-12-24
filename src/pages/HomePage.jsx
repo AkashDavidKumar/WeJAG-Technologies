@@ -1,19 +1,22 @@
-import React, { Suspense, useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
   BrainCircuit,
+  Briefcase,
   Building2,
   Code2,
   Cpu,
   Globe,
   GraduationCap,
   HeartPulse,
+  Laptop,
   Layers,
   Network,
   RefreshCw,
   Rocket,
+  ShieldCheck,
   ShoppingBag,
   Smartphone,
   Sparkles,
@@ -21,10 +24,8 @@ import {
   Users,
   UtensilsCrossed,
   Wrench,
-  Briefcase,
 } from 'lucide-react';
 import {
-  COMPANY,
   INDUSTRIES,
   PROCESS_STEPS,
   PRODUCTS,
@@ -33,10 +34,9 @@ import {
   WHY_CHOOSE_WEJAG,
 } from '../data/siteData';
 import { FAQSection } from '../components/FAQSection';
+import { Reveal, RevealItem, RevealStagger } from '../components/Reveal';
 import { useSEO } from '../hooks/useSEO';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-
-const HeroScene3D = React.lazy(() => import('../components/HeroScene3D'));
 
 const ICON_MAP = {
   Globe,
@@ -60,101 +60,222 @@ const ICON_MAP = {
   RefreshCw,
 };
 
-export function HomePage() {
+const FEATURE_STRIP = [
+  {
+    id: 'development',
+    title: 'Development',
+    subtitle: 'Build Something Great',
+    icon: Laptop,
+  },
+  {
+    id: 'security',
+    title: 'Security',
+    subtitle: 'Stay Safe & Secure',
+    icon: ShieldCheck,
+  },
+  {
+    id: 'innovation',
+    title: 'Innovation',
+    subtitle: 'Level Up Together',
+    icon: Rocket,
+  },
+];
+
+export function HomePage({ heroReady = true }) {
   const heroRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
   useSEO({
-    title: 'Turning Ideas Into Digital Reality',
+    title: 'Turn Ideas Into Reality',
     description:
       'WeJAG Technologies builds modern websites, mobile applications, custom software, intelligent automation, and IT solutions that help businesses grow.',
     path: '/',
   });
 
-  useEffect(() => {
-    if (prefersReducedMotion || !heroRef.current) return undefined;
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-stagger', {
-        y: 24,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform',
-      });
-    }, heroRef);
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const bgParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const waveParallaxY = useTransform(scrollYProgress, [0, 1], ['0px', '-18px']);
+
+  const heroChildTransition = (delay) =>
+    prefersReducedMotion
+      ? { duration: 0 }
+      : { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] };
 
   return (
     <>
-      {/* Hero Section */}
-      <section
-        ref={heroRef}
-        className="relative overflow-hidden bg-gradient-to-br from-[#163A50] via-[#123042] to-[#111820] py-20 text-white sm:py-28 lg:py-32"
-      >
-        <div
+      {/* Exact Hero Section + Feature Strip sized to fit comfortably on screen */}
+      <div className="flex flex-col lg:min-h-screen">
+        <section
+          ref={heroRef}
+          className="relative flex flex-1 flex-col justify-between overflow-hidden bg-[#1B3B52] pt-20 text-white min-h-[520px] lg:min-h-0"
+        >
+        {/* Full-bleed Workspace Background with Scale-down Entrance + Scroll Parallax */}
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-grid-dark bg-[size:44px_44px] opacity-60"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-[#FFA51F]/15 blur-3xl"
-        />
-
-        {/* Subtle Interactive 3D Background */}
-        {!prefersReducedMotion && (
+          style={prefersReducedMotion ? undefined : { y: bgParallaxY }}
+          initial={prefersReducedMotion ? false : { scale: 1.06 }}
+          animate={heroReady ? { scale: 1 } : { scale: 1.06 }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.9, ease: [0.22, 1, 0.36, 1] }
+          }
+          className="pointer-events-none absolute inset-0"
+        >
+          <img
+            src="/assets/hero-workspace.jpg"
+            alt=""
+            className="h-full w-full object-cover object-right md:object-center"
+          />
+          {/* Left-to-right readability gradient */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 opacity-80 lg:block"
-          >
-            <Suspense fallback={null}>
-              <HeroScene3D />
-            </Suspense>
-          </div>
-        )}
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(17, 39, 55, 0.85) 0%, rgba(17, 39, 55, 0.56) 46%, rgba(17, 39, 55, 0.2) 100%)',
+            }}
+          />
+        </motion.div>
 
-        <div className="container-page relative z-10">
-          <div className="max-w-3xl">
-            <span className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[#FFA51F]/35 bg-[#FFA51F]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#FFA51F]">
-              {COMPANY.tagline}
-            </span>
+        {/* Left Content Column */}
+        <div className="container-page relative z-10 flex flex-1 items-center py-8 sm:py-12">
+          <div className="max-w-xl">
+            {/* Eyebrow with extending horizontal line */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              transition={heroChildTransition(0.05)}
+              className="flex items-center gap-4"
+            >
+              <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.26em] text-white/90 sm:text-sm">
+                BUILD &nbsp;&bull;&nbsp; LEARN &nbsp;&bull;&nbsp; GROW
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-px flex-1 max-w-[160px] bg-white/35"
+              />
+            </motion.div>
 
-            <h1 className="hero-stagger mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {COMPANY.heroHeading}
-            </h1>
+            {/* Headline */}
+            <motion.h1
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+              transition={heroChildTransition(0.15)}
+              className="mt-4 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl"
+            >
+              <span className="block">Turn Ideas</span>
+              <span className="block">
+                Into <span className="text-[#F5A623]">Reality</span>
+              </span>
+            </motion.h1>
 
-            <p className="hero-stagger mt-6 max-w-2xl text-base leading-relaxed text-[#EAF1F5]/85 sm:text-lg">
-              {COMPANY.heroSubtext}
-            </p>
+            {/* Subheadline */}
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={heroChildTransition(0.25)}
+              className="mt-4 text-sm leading-relaxed text-[#CBD5E1] sm:text-base lg:text-lg"
+            >
+              Modern solutions for a smarter tomorrow.
+              <br />
+              Explore, innovate and achieve more with us.
+            </motion.p>
 
-            <div className="hero-stagger mt-9 flex flex-wrap items-center gap-4">
-              <Link to="/contact?mode=detailed" className="btn-primary">
-                Let&apos;s Talk
+            {/* Side-by-side Pill CTAs */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={heroChildTransition(0.35)}
+              className="mt-6 flex flex-wrap items-center gap-4"
+            >
+              <Link to="/services" className="btn-primary">
+                Explore More
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link to="/services" className="btn-outline-light">
-                Explore Our Services
+              <Link to="/about" className="btn-outline-light">
+                Learn About Us
               </Link>
-            </div>
+            </motion.div>
           </div>
         </div>
+
+        {/* 3-Layer Asymmetric SVG Wave */}
+        <motion.div
+          aria-hidden="true"
+          style={prefersReducedMotion ? undefined : { y: waveParallaxY }}
+          className="relative z-10 -mb-px w-full leading-none"
+        >
+          <svg
+            viewBox="0 0 1440 130"
+            preserveAspectRatio="none"
+            className="block h-12 w-full sm:h-16 lg:h-20"
+          >
+            {/* Layer 1 (Back): Golden Amber Accent peeking left & right */}
+            <path
+              d="M0,45 C140,5 300,25 460,55 C680,95 920,40 1160,72 C1290,90 1380,68 1440,38 L1440,130 L0,130 Z"
+              fill="#F5A623"
+            />
+            {/* Layer 2 (Middle): Dark Charcoal Wave */}
+            <path
+              d="M0,62 C180,35 340,70 540,78 C780,88 1020,25 1240,68 C1340,88 1400,82 1440,58 L1440,130 L0,130 Z"
+              fill="#1A1E24"
+            />
+            {/* Layer 3 (Front): Off-White Surface merging into Feature Strip */}
+            <path
+              d="M0,108 C220,52 460,82 740,60 C1020,38 1230,84 1440,102 L1440,130 L0,130 Z"
+              fill="#F8F9FA"
+            />
+          </svg>
+        </motion.div>
       </section>
+
+      {/* 3-Column Feature Strip */}
+      <section className="border-b border-[#1B3B52]/10 bg-[#F8F9FA] py-6 sm:py-8">
+        <div className="container-page">
+          <RevealStagger
+            staggerDelay={0.12}
+            className="grid gap-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#1B3B52]/10"
+          >
+            {FEATURE_STRIP.map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <RevealItem
+                  key={feat.id}
+                  className="flex items-center justify-start gap-4 md:justify-center md:px-6"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#1B3B52]/15 bg-white text-[#1B3B52] shadow-sm">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h2 className="font-display text-base font-bold text-[#1A1E24] sm:text-lg">{feat.title}</h2>
+                    <p className="text-xs text-[#64748B] sm:text-sm">{feat.subtitle}</p>
+                  </div>
+                </RevealItem>
+              );
+            })}
+          </RevealStagger>
+        </div>
+      </section>
+      </div>
 
       {/* Introduction Section */}
       <section className="section-padding bg-white" aria-labelledby="intro-heading">
         <div className="container-page grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7">
             <span className="badge-pill">About WeJAG Technologies</span>
-            <h2 id="intro-heading" className="mt-4 text-3xl font-bold text-[#163A50] sm:text-4xl">
+            <h2 id="intro-heading" className="mt-4 text-3xl font-bold text-[#1A1E24] sm:text-4xl">
               Technology That Moves Businesses Forward.
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#53758A]">
+            <p className="mt-5 text-base leading-relaxed text-[#64748B]">
               WeJAG Technologies is a technology solutions company focused on developing modern
               websites, mobile applications, custom software solutions, intelligent automation, and
               digital products that help businesses grow.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-[#53758A]">
+            <p className="mt-4 text-base leading-relaxed text-[#64748B]">
               Our approach combines practical business understanding with clean software engineering
               and reliable infrastructure—so every solution is built for real-world usability,
               security, and long-term scale.
@@ -165,283 +286,288 @@ export function HomePage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5">
+          <RevealStagger className="grid gap-4 sm:grid-cols-2 lg:col-span-5">
             {[
               { label: 'Core Focus', value: 'Custom Digital Solutions' },
               { label: 'Delivery Model', value: '7-Stage Structured Process' },
               { label: 'Architecture', value: 'Modern & Scalable Stack' },
-              { label: 'Philosophy', value: 'BUILD. INNOVATE. GROW.' },
+              { label: 'Philosophy', value: 'BUILD. LEARN. GROW.' },
             ].map((stat) => (
-              <div
+              <RevealItem
                 key={stat.label}
-                className="rounded-2xl border border-[#163A50]/10 bg-[#EAF1F5]/55 p-5"
+                className="rounded-2xl border border-[#1B3B52]/10 bg-[#F8F9FA] p-5"
               >
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#53758A]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                   {stat.label}
                 </p>
-                <p className="mt-2 font-display text-base font-bold text-[#163A50]">{stat.value}</p>
-              </div>
+                <p className="mt-2 font-display text-base font-bold text-[#1B3B52]">{stat.value}</p>
+              </RevealItem>
             ))}
-          </div>
+          </RevealStagger>
         </div>
       </section>
 
       {/* Services Overview */}
-      <section className="section-padding bg-[#EAF1F5]/45" aria-labelledby="services-heading">
+      <section className="section-padding bg-[#F8F9FA]" aria-labelledby="services-heading">
         <div className="container-page">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="badge-pill">What We Do</span>
-              <h2 id="services-heading" className="mt-4 text-3xl font-bold text-[#163A50] sm:text-4xl">
+              <span className="badge-pill bg-white">What We Do</span>
+              <h2 id="services-heading" className="mt-4 text-3xl font-bold text-[#1A1E24] sm:text-4xl">
                 Our Core Services
               </h2>
             </div>
             <Link
               to="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#163A50] hover:text-[#FFA51F]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B3B52] hover:text-[#F5A623]"
             >
               View All Services
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <RevealStagger className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((service) => {
               const Icon = ICON_MAP[service.iconName] || Globe;
               return (
-                <article key={service.id} className="card-surface group flex flex-col">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#163A50] text-[#FFA51F] transition-transform duration-300 group-hover:scale-105">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 text-xl font-bold text-[#163A50]">{service.title}</h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#53758A]">
-                    {service.shortDesc}
-                  </p>
-                  <Link
-                    to={`/services#${service.id}`}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#163A50] transition-colors group-hover:text-[#FFA51F]"
-                  >
-                    Learn More
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </article>
+                <RevealItem key={service.id}>
+                  <article className="card-surface group flex h-full flex-col">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1B3B52] text-[#F5A623] transition-transform duration-300 group-hover:scale-105">
+                      <Icon className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                    <h3 className="mt-5 text-xl font-bold text-[#1A1E24]">{service.title}</h3>
+                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#64748B]">
+                      {service.shortDesc}
+                    </p>
+                    <Link
+                      to={`/services#${service.id}`}
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B3B52] transition-colors group-hover:text-[#F5A623]"
+                    >
+                      Learn More
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </article>
+                </RevealItem>
               );
             })}
-          </div>
+          </RevealStagger>
         </div>
       </section>
 
       {/* Products Overview */}
       <section className="section-padding bg-white" aria-labelledby="products-heading">
         <div className="container-page">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <span className="badge-pill">Software Product Direction</span>
-              <h2 id="products-heading" className="mt-4 text-3xl font-bold text-[#163A50] sm:text-4xl">
+              <h2 id="products-heading" className="mt-4 text-3xl font-bold text-[#1A1E24] sm:text-4xl">
                 Industry-Ready Software Products
               </h2>
-              <p className="mt-3 text-base text-[#53758A]">
+              <p className="mt-3 text-base text-[#64748B]">
                 We are building a suite of modular management platforms tailored for organizations.
                 Each product below reflects its current development status transparently.
               </p>
             </div>
             <Link
               to="/products"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#163A50] hover:text-[#FFA51F]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B3B52] hover:text-[#F5A623]"
             >
               Explore Product Roadmap
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <RevealStagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {PRODUCTS.slice(0, 6).map((product) => (
-              <div
+              <RevealItem
                 key={product.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#163A50]/10 bg-[#EAF1F5]/30 p-6 transition-all hover:border-[#163A50]/25 hover:bg-white hover:shadow-card"
+                className="flex flex-col justify-between rounded-2xl border border-[#1B3B52]/10 bg-[#F8F9FA] p-6 transition-all hover:border-[#1B3B52]/25 hover:bg-white hover:shadow-card"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#53758A]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                       {product.category}
                     </span>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         product.status === 'In Development'
-                          ? 'bg-[#FFA51F]/20 text-[#111820]'
-                          : 'bg-[#163A50]/10 text-[#163A50]'
+                          ? 'bg-[#F5A623]/20 text-[#1A1E24]'
+                          : 'bg-[#1B3B52]/10 text-[#1B3B52]'
                       }`}
                     >
                       {product.status}
                     </span>
                   </div>
-                  <h3 className="mt-3 text-lg font-bold text-[#163A50]">{product.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#53758A]">
+                  <h3 className="mt-3 text-lg font-bold text-[#1A1E24]">{product.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
                     {product.description}
                   </p>
                 </div>
                 <Link
-                  to="/contact"
-                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[#163A50] hover:text-[#FFA51F]"
+                  to="/contact?mode=detailed"
+                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[#1B3B52] hover:text-[#F5A623]"
                 >
                   Enquire About Roadmap
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
-              </div>
+              </RevealItem>
             ))}
-          </div>
+          </RevealStagger>
         </div>
       </section>
 
       {/* Industries */}
-      <section className="section-padding bg-[#163A50] text-white" aria-labelledby="industries-heading">
+      <section className="section-padding bg-[#1B3B52] text-white" aria-labelledby="industries-heading">
         <div className="container-page">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center rounded-full border border-[#FFA51F]/35 bg-[#FFA51F]/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#FFA51F]">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center rounded-full border border-[#F5A623]/35 bg-[#F5A623]/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#F5A623]">
               Industries We Serve
             </span>
             <h2 id="industries-heading" className="mt-4 text-3xl font-bold text-white sm:text-4xl">
               Tailored Technology Across Sectors
             </h2>
-            <p className="mt-3 text-base text-[#EAF1F5]/80">
+            <p className="mt-3 text-base text-[#CBD5E1]">
               Practical digital solutions designed around the operational realities of your industry.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <RevealStagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {INDUSTRIES.map((ind) => {
               const Icon = ICON_MAP[ind.iconName] || Building2;
               return (
-                <Link
-                  key={ind.id}
-                  to={`/industries#${ind.id}`}
-                  className="group rounded-2xl border border-white/10 bg-white/5 p-5 transition-all hover:-translate-y-1 hover:border-[#FFA51F]/60 hover:bg-white/10"
-                >
-                  <Icon className="h-7 w-7 text-[#FFA51F]" aria-hidden="true" />
-                  <h3 className="mt-4 text-lg font-bold text-white">{ind.name}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#EAF1F5]/75">{ind.summary}</p>
-                </Link>
+                <RevealItem key={ind.id}>
+                  <Link
+                    to={`/industries#${ind.id}`}
+                    className="group block h-full rounded-2xl border border-white/10 bg-[#112737]/60 p-5 transition-all hover:-translate-y-1 hover:border-[#F5A623]/60 hover:bg-[#112737]"
+                  >
+                    <Icon className="h-7 w-7 text-[#F5A623]" aria-hidden="true" />
+                    <h3 className="mt-4 text-lg font-bold text-white">{ind.name}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1]">{ind.summary}</p>
+                  </Link>
+                </RevealItem>
               );
             })}
-          </div>
+          </RevealStagger>
         </div>
       </section>
 
       {/* Why Choose WeJAG */}
       <section className="section-padding bg-white" aria-labelledby="why-heading">
         <div className="container-page">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <span className="badge-pill">Why Choose WeJAG</span>
-            <h2 id="why-heading" className="mt-4 text-3xl font-bold text-[#163A50] sm:text-4xl">
+            <h2 id="why-heading" className="mt-4 text-3xl font-bold text-[#1A1E24] sm:text-4xl">
               Built on Engineering Clarity &amp; Partnership
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <RevealStagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_CHOOSE_WEJAG.map((item) => {
               const Icon = ICON_MAP[item.iconName] || Sparkles;
               return (
-                <div key={item.title} className="card-surface">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF1F5] text-[#163A50]">
-                    <Icon className="h-5 w-5 text-[#FFA51F]" aria-hidden="true" />
+                <RevealItem key={item.title} className="card-surface">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8F9FA] text-[#1B3B52]">
+                    <Icon className="h-5 w-5 text-[#F5A623]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-[#163A50]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#53758A]">{item.description}</p>
-                </div>
+                  <h3 className="mt-4 text-lg font-bold text-[#1A1E24]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{item.description}</p>
+                </RevealItem>
               );
             })}
-          </div>
+          </RevealStagger>
         </div>
       </section>
 
       {/* Our Process Preview */}
-      <section className="section-padding bg-[#EAF1F5]/45" aria-labelledby="process-heading">
+      <section className="section-padding bg-[#F8F9FA]" aria-labelledby="process-heading">
         <div className="container-page">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="badge-pill">How We Work</span>
-              <h2 id="process-heading" className="mt-4 text-3xl font-bold text-[#163A50] sm:text-4xl">
+              <span className="badge-pill bg-white">How We Work</span>
+              <h2 id="process-heading" className="mt-4 text-3xl font-bold text-[#1A1E24] sm:text-4xl">
                 Our Development Journey
               </h2>
             </div>
             <Link
               to="/our-process"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#163A50] hover:text-[#FFA51F]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B3B52] hover:text-[#F5A623]"
             >
               Explore Full Process
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-7">
+          <RevealStagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-7">
             {PROCESS_STEPS.map((step) => (
-              <div
+              <RevealItem
                 key={step.number}
-                className="rounded-2xl border border-[#163A50]/10 bg-white p-4 shadow-sm"
+                className="rounded-2xl border border-[#1B3B52]/10 bg-white p-4 shadow-sm"
               >
-                <span className="font-mono text-xs font-bold text-[#FFA51F]">{step.number}</span>
-                <h3 className="mt-1.5 text-base font-bold text-[#163A50]">{step.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#53758A]">{step.shortDesc}</p>
-              </div>
+                <span className="font-mono text-xs font-bold text-[#F5A623]">{step.number}</span>
+                <h3 className="mt-1.5 text-base font-bold text-[#1A1E24]">{step.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">{step.shortDesc}</p>
+              </RevealItem>
             ))}
-          </div>
+          </RevealStagger>
         </div>
       </section>
 
       {/* Featured Projects (Placeholders) */}
       <section className="section-padding bg-white" aria-labelledby="projects-heading">
         <div className="container-page">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="badge-pill">Portfolio</span>
-              <h2 id="projects-heading" className="mt-4 text-3xl font-bold text-[#163A50] sm:text-4xl">
+              <h2 id="projects-heading" className="mt-4 text-3xl font-bold text-[#1A1E24] sm:text-4xl">
                 Featured Projects
               </h2>
-              <p className="mt-2 text-sm text-[#53758A]">
+              <p className="mt-2 text-sm text-[#64748B]">
                 Verified client case studies and screenshots will appear here as projects are
                 published.
               </p>
             </div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#163A50] hover:text-[#FFA51F]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B3B52] hover:text-[#F5A623]"
             >
               View Projects Page
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <RevealStagger className="mt-10 grid gap-6 md:grid-cols-3">
             {PROJECTS_PLACEHOLDERS.slice(0, 3).map((proj) => (
-              <article key={proj.id} className="card-surface flex flex-col">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#53758A]">{proj.category}</span>
-                  <span className="rounded-full bg-[#EAF1F5] px-2.5 py-0.5 text-[11px] font-semibold text-[#163A50]">
-                    {proj.status}
-                  </span>
-                </div>
-                <h3 className="mt-3 text-lg font-bold text-[#163A50]">{proj.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#53758A]">
-                  {proj.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {proj.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-[#EAF1F5] px-2 py-0.5 font-mono text-[11px] text-[#163A50]"
-                    >
-                      {tag}
+              <RevealItem key={proj.id}>
+                <article className="card-surface flex h-full flex-col">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#64748B]">{proj.category}</span>
+                    <span className="rounded-full bg-[#F8F9FA] px-2.5 py-0.5 text-[11px] font-semibold text-[#1B3B52]">
+                      {proj.status}
                     </span>
-                  ))}
-                </div>
-              </article>
+                  </div>
+                  <h3 className="mt-3 text-lg font-bold text-[#1A1E24]">{proj.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#64748B]">
+                    {proj.description}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {proj.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md bg-[#F8F9FA] px-2 py-0.5 font-mono text-[11px] text-[#1B3B52]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </RevealItem>
             ))}
-          </div>
+          </RevealStagger>
         </div>
       </section>
 
@@ -449,22 +575,22 @@ export function HomePage() {
       <FAQSection />
 
       {/* Final CTA */}
-      <section className="bg-gradient-to-r from-[#163A50] to-[#111820] py-16 text-white sm:py-20">
-        <div className="container-page flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+      <section className="bg-gradient-to-r from-[#1B3B52] to-[#112737] py-16 text-white sm:py-20">
+        <Reveal className="container-page flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-bold text-white sm:text-4xl">
               Have an Idea? Let&apos;s Build It Together.
             </h2>
-            <p className="mt-3 text-base text-[#EAF1F5]/80">
+            <p className="mt-3 text-base text-[#CBD5E1]">
               Share your project goals with our team and let&apos;s plan a practical, scalable
               digital solution.
             </p>
           </div>
           <Link to="/contact?mode=detailed" className="btn-primary shrink-0">
-            Let&apos;s Talk
+            Get Started
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </div>
+        </Reveal>
       </section>
     </>
   );

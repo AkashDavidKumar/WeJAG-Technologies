@@ -1,37 +1,50 @@
 import { useState } from 'react';
 
+export function GeometricWMark({ className = 'h-8 w-auto' }) {
+  return (
+    <svg
+      viewBox="0 0 64 42"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4 6L17.5 36H25.5L32 21.5L26 8L21.5 18.5L13 6H4Z" fill="#FFFFFF" />
+      <path d="M32 21.5L38.5 36H46.5L60 6H51L42.5 24.5L35 8L32 21.5Z" fill="#F5A623" />
+    </svg>
+  );
+}
+
 /**
- * Displays the official WeJAG logo from /assets/wejag-logo.png (or /images/wejag-logo.png).
- * Never redesigns or recreates the logo; falls back cleanly to a typographic wordmark
- * until the official logo image file is placed in public/assets/wejag-logo.png.
+ * Displays the uploaded official WeJAG logo (/assets/logo.jpeg) in the navbar and footer,
+ * falling back cleanly to /assets/wejag-logo.png or the geometric W mark if unavailable.
  */
-export function BrandLogo({ variant = 'dark', className = '' }) {
-  const [imgFailed, setImgFailed] = useState(false);
-  const textColor = variant === 'light' ? 'text-white' : 'text-[#163A50]';
-  const subColor = variant === 'light' ? 'text-white/75' : 'text-[#53758A]';
+export function BrandLogo({ showWordmark = true, className = '' }) {
+  const [srcIndex, setSrcIndex] = useState(0);
+  const sources = ['/assets/logo.jpeg', '/assets/wejag-logo.png'];
 
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      {!imgFailed ? (
+      {srcIndex < sources.length ? (
         <img
-          src="/assets/logo.jpeg"
+          src={sources[srcIndex]}
           alt="WeJAG Technologies Official Logo"
-          className="h-9 w-auto object-contain"
-          onError={() => setImgFailed(true)}
+          className="h-9 w-auto rounded-md object-contain"
+          onError={() => setSrcIndex((prev) => prev + 1)}
         />
       ) : (
-        <span className="inline-flex h-9 items-center justify-center rounded-lg border border-dashed border-[#FFA51F]/70 bg-[#163A50] px-2.5 text-xs font-bold tracking-wider text-white">
-          WeJAG
+        <GeometricWMark className="h-8 w-auto" />
+      )}
+      {showWordmark && (
+        <span className="flex flex-col leading-none">
+          <span className="font-display text-base font-bold tracking-tight text-white sm:text-lg">
+            WeJAG <span className="text-[#F5A623]">Technologies</span>
+          </span>
+          <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#CBD5E1] sm:text-[10px]">
+            BUILD. LEARN. GROW.
+          </span>
         </span>
       )}
-      <span className="flex flex-col leading-none">
-        <span className={`font-display text-lg font-bold tracking-tight ${textColor}`}>
-          WeJAG <span className="text-[#FFA51F]">Technologies</span>
-        </span>
-        <span className={`mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] ${subColor}`}>
-          BUILD. INNOVATE. GROW.
-        </span>
-      </span>
     </span>
   );
 }

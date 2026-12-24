@@ -8,37 +8,37 @@ import { useReducedMotion } from './hooks/useReducedMotion';
 
 // Code-split secondary routes
 const AboutPage = React.lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+  import('./pages/AboutPage').then((m) => ({ default: m.default || m.AboutPage }))
 );
 const ServicesPage = React.lazy(() =>
-  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
+  import('./pages/ServicesPage').then((m) => ({ default: m.default || m.ServicesPage }))
 );
 const ProductsPage = React.lazy(() =>
-  import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage }))
+  import('./pages/ProductsPage').then((m) => ({ default: m.default || m.ProductsPage }))
 );
 const IndustriesPage = React.lazy(() =>
-  import('./pages/IndustriesPage').then((m) => ({ default: m.IndustriesPage }))
+  import('./pages/IndustriesPage').then((m) => ({ default: m.default || m.IndustriesPage }))
 );
 const ProjectsPage = React.lazy(() =>
-  import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage }))
+  import('./pages/ProjectsPage').then((m) => ({ default: m.default || m.ProjectsPage }))
 );
 const OurProcessPage = React.lazy(() =>
-  import('./pages/OurProcessPage').then((m) => ({ default: m.OurProcessPage }))
+  import('./pages/OurProcessPage').then((m) => ({ default: m.default || m.OurProcessPage }))
 );
 const ContactPage = React.lazy(() =>
-  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+  import('./pages/ContactPage').then((m) => ({ default: m.default || m.ContactPage }))
 );
 const PrivacyPolicyPage = React.lazy(() =>
-  import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }))
+  import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.default || m.PrivacyPolicyPage }))
 );
 const TermsPage = React.lazy(() =>
-  import('./pages/TermsPage').then((m) => ({ default: m.TermsPage }))
+  import('./pages/TermsPage').then((m) => ({ default: m.default || m.TermsPage }))
 );
 const CookiePolicyPage = React.lazy(() =>
-  import('./pages/CookiePolicyPage').then((m) => ({ default: m.CookiePolicyPage }))
+  import('./pages/CookiePolicyPage').then((m) => ({ default: m.default || m.CookiePolicyPage }))
 );
 const NotFoundPage = React.lazy(() =>
-  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+  import('./pages/NotFoundPage').then((m) => ({ default: m.default || m.NotFoundPage }))
 );
 
 const INTRO_SESSION_KEY = 'wejag_intro_seen';
@@ -46,15 +46,15 @@ const INTRO_SESSION_KEY = 'wejag_intro_seen';
 function PageLoader() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center bg-white">
-      <div className="flex items-center gap-3 text-sm font-medium text-[#53758A]">
-        <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#163A50]/20 border-t-[#FFA51F]" />
+      <div className="flex items-center gap-3 text-sm font-medium text-[#64748B]">
+        <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#1B3B52]/20 border-t-[#F5A623]" />
         Loading...
       </div>
     </div>
   );
 }
 
-function AnimatedRoutes() {
+function AnimatedRoutes({ heroReady }) {
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
 
@@ -72,7 +72,7 @@ function AnimatedRoutes() {
       <motion.div key={location.pathname} {...pageTransition}>
         <Suspense fallback={<PageLoader />}>
           <Routes location={location}>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<HomePage heroReady={heroReady} />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/products" element={<ProductsPage />} />
@@ -105,7 +105,7 @@ export default function App() {
     try {
       window.sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
     } catch {
-      // Ignore storage errors in restricted browsing modes
+      // Ignore storage errors
     }
     setShowIntro(false);
   }, []);
@@ -114,7 +114,7 @@ export default function App() {
     <BrowserRouter>
       <IntroVideoOverlay isOpen={showIntro} onComplete={handleIntroComplete} />
       <MainLayout>
-        <AnimatedRoutes />
+        <AnimatedRoutes heroReady={!showIntro} />
       </MainLayout>
     </BrowserRouter>
   );
