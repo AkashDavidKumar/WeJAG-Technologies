@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MainLayout } from './layouts/MainLayout';
 import { IntroVideoOverlay } from './components/IntroVideoOverlay';
+import { WelcomeOverlay } from './components/WelcomeOverlay';
 import { HomePage } from './pages/HomePage';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
@@ -42,6 +43,7 @@ const NotFoundPage = React.lazy(() =>
 );
 
 const INTRO_SESSION_KEY = 'wejag_intro_seen';
+const WELCOME_SESSION_KEY = 'wejag_welcome_seen';
 
 function PageLoader() {
   return (
@@ -101,6 +103,18 @@ export default function App() {
     }
   });
 
+  const [showWelcome, setShowWelcome] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const introSeen = Boolean(window.sessionStorage.getItem(INTRO_SESSION_KEY));
+      const welcomeSeen = Boolean(window.sessionStorage.getItem(WELCOME_SESSION_KEY));
+      // If intro was already seen in this session but welcome wasn't, show welcome immediately
+      return introSeen && !welcomeSeen;
+    } catch {
+      return false;
+    }
+  });
+
   const handleIntroComplete = useCallback(() => {
     try {
       window.sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
@@ -108,13 +122,31 @@ export default function App() {
       // Ignore storage errors
     }
     setShowIntro(false);
+
+    try {
+      if (!window.sessionStorage.getItem(WELCOME_SESSION_KEY)) {
+        setShowWelcome(true);
+      }
+    } catch {
+      setShowWelcome(true);
+    }
+  }, []);
+
+  const handleWelcomeComplete = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(WELCOME_SESSION_KEY, 'true');
+    } catch {
+      // Ignore storage errors
+    }
+    setShowWelcome(false);
   }, []);
 
   return (
     <BrowserRouter>
       <IntroVideoOverlay isOpen={showIntro} onComplete={handleIntroComplete} />
+      <WelcomeOverlay isOpen={showWelcome} onComplete={handleWelcomeComplete} />
       <MainLayout>
-        <AnimatedRoutes heroReady={!showIntro} />
+        <AnimatedRoutes heroReady={!showIntro && !showWelcome} />
       </MainLayout>
     </BrowserRouter>
   );

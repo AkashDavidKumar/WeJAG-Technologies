@@ -21,7 +21,7 @@ export function GeometricWMark({ className = 'h-8 w-auto' }) {
  */
 export function BrandLogo({ showWordmark = true, className = '' }) {
   const [srcIndex, setSrcIndex] = useState(0);
-  const sources = ['/assets/logo.jpeg', '/assets/wejag-logo.png'];
+  const sources = ['./public/assets/logo.jpeg', '/assets/wejag-logo.png'];
 
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
