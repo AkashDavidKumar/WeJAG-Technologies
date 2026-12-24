@@ -4,9 +4,9 @@ import { Sparkles } from 'lucide-react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 // Site unlocks at 11:59:55 PM on Dec 24, 2026 (local time)
-export const UNLOCK_TIME_MS = new Date(2026, 11, 24, 21, 49, 55, 0).getTime();
+export const UNLOCK_TIME_MS = new Date(2026, 11, 24, 23, 59, 55, 0).getTime();
 // Display counts toward 12:00:00 AM on Dec 25, 2026
-const DISPLAY_TARGET_MS = new Date(2026, 11, 24, 21, 49, 55, 0).getTime();
+const DISPLAY_TARGET_MS = new Date(2026, 11, 25, 0, 0, 0, 0).getTime();
 
 const PALETTE = ['#F5A623', '#FFD166', '#FFFFFF', '#38BDF8'];
 
