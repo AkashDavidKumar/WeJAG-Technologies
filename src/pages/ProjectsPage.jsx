@@ -1,28 +1,30 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, FolderKanban, X } from 'lucide-react';
+import { ArrowRight, Globe, X } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
 import { useSEO } from '../hooks/useSEO';
 
-const PROJECT_TEMPLATE = {
-  id: 'project-template-1',
-  title: '[Project Title]',
-  category: '[Project Category]',
-  status: 'Template',
-  description:
-    '[Add a concise description of the project, what was built, and the technologies used.]',
-  tags: ['[Tech Tag 1]', '[Tech Tag 2]', '[Tech Tag 3]'],
-  details:
-    '[Add full project details, scope, and deliverables here.]',
-};
+const PROJECTS = [
+  {
+    id: 'bishop-ambrose-college-redesign',
+    title: 'Bishop Ambrose College — Website Redesign',
+    category: 'Web Design & Development',
+    status: 'Signed • Starting Soon',
+    description:
+      'Signed official website redesign project for Bishop Ambrose College—modernizing the institution’s digital presence, navigation structure, and mobile responsiveness.',
+    tags: ['Web Redesign', 'Responsive UI', 'Modern Architecture'],
+    details:
+      'Agreement signed with Bishop Ambrose College. Work is kicking off to deliver a clean, fast, accessible institutional website tailored for students, faculty, and prospective applicants.',
+  },
+];
 
 export function ProjectsPage() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   useSEO({
     title: 'Projects',
-    description: 'Explore WeJAG Technologies projects and case studies.',
+    description: 'Explore WeJAG Technologies projects and upcoming client engagements.',
     path: '/projects',
   });
 
@@ -30,64 +32,64 @@ export function ProjectsPage() {
     <>
       <PageHeader
         badge="Portfolio"
-        title="Projects & Case Studies"
-        description="A showcase for WeJAG Technologies work. Replace the template card below with your project details."
+        title="Projects & Engagements"
+        description="Explore active and upcoming client work at WeJAG Technologies."
         breadcrumb="Projects"
       />
 
       <section className="section-padding bg-white">
         <div className="container-page">
-          <Reveal className="mx-auto max-w-md">
-            <article className="card-surface flex flex-col">
-              <div className="flex h-44 items-center justify-center rounded-xl border border-dashed border-[#1B3B52]/20 bg-[#F8F9FA] text-center">
-                <div>
-                  <FolderKanban
-                    className="mx-auto h-8 w-8 text-[#64748B]"
-                    aria-hidden="true"
-                  />
-                  <span className="mt-2 block text-xs font-medium text-[#64748B]">
-                    [Project Image Placeholder]
-                  </span>
-                </div>
-              </div>
+          <div className="mx-auto grid max-w-md gap-6">
+            {PROJECTS.map((project) => (
+              <Reveal key={project.id}>
+                <article className="card-surface flex flex-col">
+                  <div className="flex h-44 flex-col items-center justify-center rounded-xl border border-[#1B3B52]/15 bg-gradient-to-br from-[#1B3B52] to-[#112737] p-6 text-center text-white">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-[#F5A623]">
+                      <Globe className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                    <span className="mt-3 text-sm font-semibold tracking-tight">
+                      Bishop Ambrose College
+                    </span>
+                    <span className="mt-1 text-xs text-[#CBD5E1]">Official Site Redesign</span>
+                  </div>
 
-              <div className="mt-4 flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#F5A623]">
-                  {PROJECT_TEMPLATE.category}
-                </span>
-                <span className="rounded-full bg-[#F8F9FA] px-2.5 py-0.5 text-[11px] font-semibold text-[#1B3B52]">
-                  {PROJECT_TEMPLATE.status}
-                </span>
-              </div>
+                  <div className="mt-4 flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#F5A623]">
+                      {project.category}
+                    </span>
+                    <span className="rounded-full bg-[#F5A623]/15 px-3 py-0.5 text-[11px] font-semibold text-[#1A1E24]">
+                      {project.status}
+                    </span>
+                  </div>
 
-              <h2 className="mt-2 text-lg font-bold text-[#1A1E24]">
-                {PROJECT_TEMPLATE.title}
-              </h2>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-[#64748B]">
-                {PROJECT_TEMPLATE.description}
-              </p>
+                  <h2 className="mt-2 text-lg font-bold text-[#1A1E24]">{project.title}</h2>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#64748B]">
+                    {project.description}
+                  </p>
 
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {PROJECT_TEMPLATE.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md bg-[#F8F9FA] px-2 py-0.5 font-mono text-[11px] text-[#1B3B52]"
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md bg-[#F8F9FA] px-2 py-0.5 font-mono text-[11px] text-[#1B3B52]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B3B52] hover:text-[#F5A623]"
                   >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSelectedProject(PROJECT_TEMPLATE)}
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B3B52] hover:text-[#F5A623]"
-              >
-                View Details
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </article>
-          </Reveal>
+                    View Details
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

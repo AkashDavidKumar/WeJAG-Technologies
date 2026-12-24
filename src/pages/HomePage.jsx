@@ -108,10 +108,10 @@ export function HomePage({ heroReady = true }) {
   return (
     <>
       {/* Exact Hero Section + Feature Strip sized to fit comfortably on screen */}
-      <div className="flex flex-col lg:min-h-screen">
+      <div className="flex flex-col lg:h-screen lg:max-h-[820px]">
         <section
           ref={heroRef}
-          className="relative flex flex-1 flex-col justify-between overflow-hidden bg-[#1B3B52] pt-20 text-white min-h-[520px] lg:min-h-0"
+          className="relative flex flex-1 flex-col justify-between overflow-hidden bg-[#1B3B52] pt-16 text-white min-h-[480px] lg:min-h-0"
         >
         {/* Full-bleed Workspace Background with Scale-down Entrance + Scroll Parallax */}
         <motion.div
@@ -142,7 +142,7 @@ export function HomePage({ heroReady = true }) {
         </motion.div>
 
         {/* Left Content Column */}
-        <div className="container-page relative z-10 flex flex-1 items-center py-8 sm:py-12">
+        <div className="container-page relative z-10 flex flex-1 items-center py-6 sm:py-8 lg:py-6">
           <div className="max-w-xl">
             {/* Eyebrow with extending horizontal line */}
             <motion.div
@@ -212,7 +212,7 @@ export function HomePage({ heroReady = true }) {
           <svg
             viewBox="0 0 1440 130"
             preserveAspectRatio="none"
-            className="block h-12 w-full sm:h-16 lg:h-20"
+            className="block h-10 w-full sm:h-14 lg:h-16"
           >
             {/* Layer 1 (Back): Golden Amber Accent peeking left & right */}
             <path
@@ -234,7 +234,7 @@ export function HomePage({ heroReady = true }) {
       </section>
 
       {/* 3-Column Feature Strip */}
-      <section className="border-b border-[#1B3B52]/10 bg-[#F8F9FA] py-6 sm:py-8">
+      <section className="border-b border-[#1B3B52]/10 bg-[#F8F9FA] py-4 sm:py-5">
         <div className="container-page">
           <RevealStagger
             staggerDelay={0.12}

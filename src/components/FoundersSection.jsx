@@ -1,29 +1,49 @@
-import { User, Code2, Lightbulb, Network } from 'lucide-react';
+import { Code2, GraduationCap, Network } from 'lucide-react';
 import { Reveal, RevealItem, RevealStagger } from './Reveal';
 
 const FOUNDERS = [
   {
     id: 'founder-1',
-    name: '[Founder Name 1]',
-    role: 'Co-Founder — Software & Web Architecture',
-    bio: 'Leads full-stack web development, custom software engineering, and scalable application architecture at WeJAG Technologies.',
-    focus: ['Web Platforms', 'Custom Software', 'System Architecture'],
-    icon: Code2,
+    name: 'Justin',
+    role: 'Co-Founder — Lab Administration, Networking & Teaching',
+    image: '/assets/justin%20founder-1.jpeg',
+    imagePosition: 'object-top',
+    education: 'BCA (Bachelor of Computer Applications)',
+    bio: 'Completed BCA and serves in Lab Administration at Bishop Ambrose College, bringing hands-on experience in computer lab operations, networking, and technical teaching.',
+    focus: ['Lab Administration', 'Networking', 'Teaching', 'BCA'],
+    icon: GraduationCap,
   },
   {
     id: 'founder-2',
-    name: '[Founder Name 2]',
-    role: 'Co-Founder — Product Strategy & AI Automation',
-    bio: 'Guides product design, client discovery, intelligent automation workflows, and digital transformation strategy.',
-    focus: ['Product Strategy', 'AI & Automation', 'UI/UX Direction'],
-    icon: Lightbulb,
+    name: 'Akash',
+    role: 'Co-Founder — Full-Stack Developer',
+    image: '/assets/akash%20founder-2.jpeg',
+    imagePosition: 'object-[0%_12%]',
+    education: 'B.Sc Computer Science',
+    bio: 'Completed B.Sc Computer Science and works as a Full-Stack Developer building modern web applications, APIs, and scalable software across frontend and backend stacks.',
+    focus: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'React',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Python',
+      'Java',
+      'C',
+    ],
+    icon: Code2,
   },
   {
     id: 'founder-3',
-    name: '[Founder Name 3]',
-    role: 'Co-Founder — Network Engineering & IT Solutions',
-    bio: 'Oversees server infrastructure, network topology, security practices, and dependable IT operations for clients.',
-    focus: ['Network Engineering', 'Server Infrastructure', 'IT Security'],
+    name: 'Gowtham',
+    role: 'Co-Founder — Junior Network Engineer',
+    image: '/assets/gowtham%20founder-3.jpeg',
+    imagePosition: 'object-top',
+    education: 'B.E. Networking',
+    bio: 'Completed B.E. Networking and works as a Junior Network Engineer focused on network configuration, connectivity, hardware setup, and reliable IT infrastructure.',
+    focus: ['Network Engineering', 'Connectivity', 'IT Infrastructure', 'B.E. Network'],
     icon: Network,
   },
 ];
@@ -38,8 +58,8 @@ export function FoundersSection() {
             Meet the Founders
           </h2>
           <p className="mt-3 text-base text-[#64748B]">
-            The leadership team behind WeJAG Technologies—combining software engineering, product
-            strategy, and network infrastructure.
+            The leadership team behind WeJAG Technologies—combining full-stack software
+            engineering, lab administration &amp; teaching, and network engineering.
           </p>
         </Reveal>
 
@@ -49,22 +69,22 @@ export function FoundersSection() {
             return (
               <RevealItem key={founder.id}>
                 <article className="card-surface flex h-full flex-col overflow-hidden p-0">
-                  <div className="flex h-56 flex-col items-center justify-center border-b border-[#1B3B52]/10 bg-gradient-to-br from-[#F8F9FA] via-white to-[#F8F9FA] p-6">
-                    <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#1B3B52] text-[#F5A623] shadow-glow-teal">
-                      <User className="h-10 w-10" aria-hidden="true" />
-                    </div>
-                    <span className="mt-3 text-xs font-medium text-[#64748B]">
-                      Founder Photo Placeholder
-                    </span>
+                  <div className="relative h-72 w-full overflow-hidden border-b border-[#1B3B52]/10 bg-[#F8F9FA]">
+                    <img
+                      src={founder.image}
+                      alt={`${founder.name} — ${founder.role}`}
+                      loading="lazy"
+                      className={`h-full w-full object-cover ${founder.imagePosition} transition-transform duration-500 hover:scale-105`}
+                    />
                   </div>
 
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#F5A623]">
                       <Icon className="h-4 w-4" aria-hidden="true" />
-                      <span>Leadership</span>
+                      <span>{founder.education}</span>
                     </div>
                     <h3 className="mt-2 text-xl font-bold text-[#1A1E24]">{founder.name}</h3>
-                    <p className="mt-1 text-sm font-semibold text-[#64748B]">{founder.role}</p>
+                    <p className="mt-1 text-sm font-semibold text-[#1B3B52]">{founder.role}</p>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-[#64748B]">
                       {founder.bio}
                     </p>
