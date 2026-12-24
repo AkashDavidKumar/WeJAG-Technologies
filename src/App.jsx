@@ -2,6 +2,10 @@ import React, { Suspense, useCallback, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MainLayout } from './layouts/MainLayout';
+import {
+  LaunchCountdownOverlay,
+  UNLOCK_TIME_MS,
+} from './components/LaunchCountdownOverlay';
 import { IntroVideoOverlay } from './components/IntroVideoOverlay';
 import { WelcomeOverlay } from './components/WelcomeOverlay';
 import { HomePage } from './pages/HomePage';
@@ -94,8 +98,11 @@ function AnimatedRoutes({ heroReady }) {
 }
 
 export default function App() {
+  const [isLocked, setIsLocked] = useState(() => Date.now() < UNLOCK_TIME_MS);
+
   const [showIntro, setShowIntro] = useState(() => {
     if (typeof window === 'undefined') return false;
+    if (Date.now() < UNLOCK_TIME_MS) return false;
     try {
       return !window.sessionStorage.getItem(INTRO_SESSION_KEY);
     } catch {
@@ -105,15 +112,27 @@ export default function App() {
 
   const [showWelcome, setShowWelcome] = useState(() => {
     if (typeof window === 'undefined') return false;
+    if (Date.now() < UNLOCK_TIME_MS) return false;
     try {
       const introSeen = Boolean(window.sessionStorage.getItem(INTRO_SESSION_KEY));
       const welcomeSeen = Boolean(window.sessionStorage.getItem(WELCOME_SESSION_KEY));
-      // If intro was already seen in this session but welcome wasn't, show welcome immediately
       return introSeen && !welcomeSeen;
     } catch {
       return false;
     }
   });
+
+  const handleUnlock = useCallback(() => {
+    setIsLocked(false);
+    try {
+      window.sessionStorage.removeItem(INTRO_SESSION_KEY);
+      window.sessionStorage.removeItem(WELCOME_SESSION_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    setShowWelcome(false);
+    setShowIntro(true);
+  }, []);
 
   const handleIntroComplete = useCallback(() => {
     try {
@@ -140,6 +159,11 @@ export default function App() {
     }
     setShowWelcome(false);
   }, []);
+
+  // Until 2026-12-24 23:59:55, show only the interactive countdown (no logo reveal or site)
+  if (isLocked) {
+    return <LaunchCountdownOverlay onUnlock={handleUnlock} />;
+  }
 
   return (
     <BrowserRouter>

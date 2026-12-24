@@ -15,14 +15,15 @@ function pickColor() {
 
 /**
  * Full-screen celebratory Welcome Overlay:
- * - Blurs the underlying homepage while active
- * - Plain, box-free welcome typography floating directly over the blurred backdrop
- * - Dense 60fps HTML5 Canvas sky crackers (fireworks) + shimmering glitters
+ * 1. Fires dual party cannons from bottom-left and bottom-right corners immediately on mount.
+ * 2. After the cannon blast arcs across and hits the screen (~650ms), reveals the
+ *    box-free Welcome message over the blurred backdrop while sky crackers & glitters continue.
  */
 export function WelcomeOverlay({ isOpen, onComplete }) {
   const canvasRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
   const [isClosing, setIsClosing] = useState(false);
+  const [showContent, setShowContent] = useState(false);
 
   const handleClose = useCallback(() => {
     if (isClosing) return;
@@ -31,6 +32,22 @@ export function WelcomeOverlay({ isOpen, onComplete }) {
       onComplete();
     }, 380);
   }, [isClosing, onComplete]);
+
+  // Reveal welcome message right after the dual party cannons hit the screen
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    if (prefersReducedMotion) {
+      setShowContent(true);
+      return undefined;
+    }
+
+    setShowContent(false);
+    const revealTimer = window.setTimeout(() => {
+      setShowContent(true);
+    }, 1050);
+
+    return () => window.clearTimeout(revealTimer);
+  }, [isOpen, prefersReducedMotion]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -52,7 +69,7 @@ export function WelcomeOverlay({ isOpen, onComplete }) {
     };
   }, [isOpen]);
 
-  // Dense Full-Screen HTML5 Canvas Fireworks + Glitter Engine
+  // Full-Screen HTML5 Canvas: Dual Party Cannons + Fireworks + Glitters
   useEffect(() => {
     if (!isOpen || prefersReducedMotion) return undefined;
     const canvas = canvasRef.current;
@@ -79,9 +96,10 @@ export function WelcomeOverlay({ isOpen, onComplete }) {
 
     const rockets = [];
     const sparks = [];
+    const cannonConfetti = [];
     const glitters = [];
 
-    // Dense shimmering glitters across the full viewport
+    // Continuous shimmering glitters
     const glitterCount = isMobile ? 110 : 200;
     for (let i = 0; i < glitterCount; i++) {
       glitters.push({
@@ -98,6 +116,32 @@ export function WelcomeOverlay({ isOpen, onComplete }) {
         color: pickColor(),
       });
     }
+
+    // Fire a celebratory party cannon from any bottom position
+    const firePartyCannon = (originX, baseAngle) => {
+      const originY = height;
+      const count = isMobile ? 105 : 175;
+
+      for (let i = 0; i < count; i++) {
+        const angle = baseAngle + randomRange(-0.34, 0.34);
+        const speed = randomRange(17, isMobile ? 28 : 37);
+        cannonConfetti.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.28,
+          drag: 0.974,
+          w: randomRange(6, 13),
+          h: randomRange(4, 8),
+          rotation: randomRange(0, Math.PI * 2),
+          rotSpeed: randomRange(-0.18, 0.18),
+          alpha: 1,
+          decay: randomRange(0.0028, 0.006),
+          color: pickColor(),
+        });
+      }
+    };
 
     const createBurst = (x, y, countMultiplier = 1) => {
       const baseCount = isMobile ? randomRange(42, 62) : randomRange(62, 95);
@@ -145,16 +189,14 @@ export function WelcomeOverlay({ isOpen, onComplete }) {
       });
     };
 
-    // Initial celebratory salvo: 5 rockets + dual radial bursts
-    launchRocket(height * 0.22);
-    launchRocket(height * 0.3);
-    launchRocket(height * 0.18);
-    launchRocket(height * 0.28);
-    launchRocket(height * 0.35);
-    createBurst(width * 0.35, height * 0.42, 0.85);
-    createBurst(width * 0.65, height * 0.42, 0.85);
+    // Immediate 4-cannon blast from across the bottom edge
+    firePartyCannon(0, -Math.PI / 3.1);
+    firePartyCannon(width * 0.25, -Math.PI / 2.35);
+    firePartyCannon(width * 0.75, -Math.PI + Math.PI / 2.35);
+    firePartyCannon(width, -Math.PI + Math.PI / 3.1);
 
-    let nextLaunchTime = performance.now() + randomRange(350, 700);
+    // Start sky crackers right as the cannon blasts peak (~900ms)
+    let nextLaunchTime = performance.now() + 900;
     let rafId = 0;
 
     const animate = (now) => {
@@ -165,7 +207,35 @@ export function WelcomeOverlay({ isOpen, onComplete }) {
         if (Math.random() > 0.45) {
           launchRocket();
         }
-        nextLaunchTime = now + randomRange(320, 750);
+        nextLaunchTime = now + randomRange(350, 780);
+      }
+
+      // Update & draw party cannon confetti
+      for (let i = cannonConfetti.length - 1; i >= 0; i--) {
+        const c = cannonConfetti[i];
+        c.vx *= c.drag;
+        c.vy *= c.drag;
+        c.vy += c.gravity;
+        c.x += c.vx;
+        c.y += c.vy;
+        c.rotation += c.rotSpeed;
+        c.alpha -= c.decay;
+
+        if (c.alpha <= 0.02 || c.y > height + 40) {
+          cannonConfetti.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rotation);
+        ctx.scale(Math.cos(c.rotation), 1);
+        ctx.globalAlpha = Math.max(0, c.alpha);
+        ctx.fillStyle = c.color;
+        ctx.shadowColor = c.color;
+        ctx.shadowBlur = 6;
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx.restore();
       }
 
       // Update & draw rockets
@@ -279,7 +349,7 @@ export function WelcomeOverlay({ isOpen, onComplete }) {
       transition={{ duration: 0.35, ease: 'easeOut' }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#112737]/75 backdrop-blur-md"
     >
-      {/* Full-Screen Canvas Layer (Crackers & Glitters) */}
+      {/* Full-Screen Canvas Layer (Party Cannons, Crackers & Glitters) */}
       {!prefersReducedMotion ? (
         <canvas
           ref={canvasRef}
@@ -294,68 +364,67 @@ export function WelcomeOverlay({ isOpen, onComplete }) {
       )}
 
       {/* Subtle Top-Right Close Button */}
-      <button
-        type="button"
-        onClick={handleClose}
-        aria-label="Close welcome overlay"
-        className="fixed right-6 top-6 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#CBD5E1] transition-colors hover:bg-white/20 hover:text-white"
-      >
-        <X className="h-5 w-5" aria-hidden="true" />
-      </button>
+      {showContent && (
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label="Close welcome overlay"
+          className="fixed right-6 top-6 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#CBD5E1] transition-colors hover:bg-white/20 hover:text-white"
+        >
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+      )}
 
-      {/* Box-Free Centered Welcome Content Directly on Screen */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9, y: 16 }}
-        animate={
-          isClosing
-            ? { opacity: 0, scale: 0.94, y: 8 }
-            : { opacity: 1, scale: 1, y: 0 }
-        }
-        transition={
-          prefersReducedMotion
-            ? { duration: 0.2 }
-            : { type: 'spring', stiffness: 260, damping: 22 }
-        }
-        className="relative z-10 w-[90%] max-w-2xl px-4 text-center"
-      >
-        {/* Official Company Logo */}
-        <div className="mx-auto inline-flex items-center justify-center overflow-hidden rounded-2xl bg-white/95 p-2 shadow-glow-amber">
-          <img
-            src="/assets/logo.jpeg"
-            alt="WeJAG Technologies Official Logo"
-            className="h-14 w-auto rounded-xl object-contain sm:h-16"
-          />
-        </div>
+      {/* Box-Free Centered Welcome Content (Revealed after cannon blast hits) */}
+      {showContent && (
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85, y: 18 }}
+          animate={
+            isClosing
+              ? { opacity: 0, scale: 0.94, y: 8 }
+              : { opacity: 1, scale: 1, y: 0 }
+          }
+          transition={
+            prefersReducedMotion
+              ? { duration: 0.2 }
+              : { type: 'spring', stiffness: 260, damping: 20 }
+          }
+          className="relative z-10 w-[90%] max-w-2xl px-4 text-center"
+        >
+          <div className="mx-auto inline-flex items-center justify-center overflow-hidden rounded-2xl bg-white/95 p-2 shadow-glow-amber">
+            <img
+              src="/assets/logo.jpeg"
+              alt="WeJAG Technologies Official Logo"
+              className="h-14 w-auto rounded-xl object-contain sm:h-16"
+            />
+          </div>
 
-        {/* Eyebrow */}
-        <p className="mt-6 text-xs font-bold uppercase tracking-[0.32em] text-[#F5A623] drop-shadow">
-          WELCOME
-        </p>
+          <p className="mt-6 text-xs font-bold uppercase tracking-[0.32em] text-[#F5A623] drop-shadow">
+            WELCOME
+          </p>
 
-        {/* Headline */}
-        <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
-          Welcome to{' '}
-          <span className="text-[#F5A623]">WeJAG Technologies</span>
-        </h2>
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
+            Welcome to{' '}
+            <span className="text-[#F5A623]">WeJAG Technologies</span>
+          </h2>
 
-        {/* Subtext */}
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#CBD5E1] drop-shadow sm:text-lg">
-          We&apos;re excited to have you here. Explore our solutions and let&apos;s turn your
-          ideas into reality.
-        </p>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#CBD5E1] drop-shadow sm:text-lg">
+            We&apos;re excited to have you here. Explore our solutions and let&apos;s turn your
+            ideas into reality.
+          </p>
 
-        {/* Primary CTA Button */}
-        <div className="mt-9">
-          <button
-            type="button"
-            onClick={handleClose}
-            className="btn-primary px-9 py-4 text-sm shadow-glow-amber sm:text-base"
-          >
-            Enter Website
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-      </motion.div>
+          <div className="mt-9">
+            <button
+              type="button"
+              onClick={handleClose}
+              className="btn-primary px-9 py-4 text-sm shadow-glow-amber sm:text-base"
+            >
+              Enter Website
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </motion.div>
+      )}
     </motion.div>
   );
 }
