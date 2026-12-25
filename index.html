@@ -3,34 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WeJAG Technologies | Turning Ideas Into Digital Reality</title>
+    <title>WeJAG Technologies | Web Development, Mobile Apps &amp; Digital Solutions</title>
     <meta
       name="description"
-      content="WeJAG Technologies is a technology solutions company focused on developing modern websites, mobile applications, software solutions, intelligent automation and digital products."
+      content="WeJAG Technologies is an emerging technology company delivering innovative web development, mobile application development and digital solutions to help businesses grow through technology."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     />
     <meta name="theme-color" content="#1B3B52" />
-    <link rel="canonical" href="https://wejag.com/" />
+    <link rel="canonical" href="https://wejagtech.com/" />
     <link rel="icon" type="image/jpeg" href="/assets/logo.jpeg" />
     <link rel="apple-touch-icon" href="/assets/logo.jpeg" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WeJAG Technologies" />
-    <meta property="og:title" content="WeJAG Technologies | Turning Ideas Into Digital Reality" />
+    <meta
+      property="og:title"
+      content="WeJAG Technologies | Web Development, Mobile Apps &amp; Digital Solutions"
+    />
     <meta
       property="og:description"
-      content="WeJAG Technologies builds innovative digital solutions that help businesses transform ideas into impactful technology."
+      content="WeJAG Technologies is an emerging technology company delivering innovative web development, mobile application development and digital solutions to help businesses grow through technology."
     />
-    <meta property="og:url" content="https://wejag.com/" />
-    <meta property="og:image" content="https://wejag.com/assets/logo.jpeg" />
+    <meta property="og:url" content="https://wejagtech.com/" />
+    <meta property="og:image" content="https://wejagtech.com/assets/logo.jpeg" />
+    <meta property="og:image:alt" content="WeJAG Technologies Official Logo" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="WeJAG Technologies | Turning Ideas Into Digital Reality" />
+    <meta
+      name="twitter:title"
+      content="WeJAG Technologies | Web Development, Mobile Apps &amp; Digital Solutions"
+    />
     <meta
       name="twitter:description"
-      content="WeJAG Technologies builds innovative digital solutions that help businesses transform ideas into impactful technology."
+      content="WeJAG Technologies is an emerging technology company delivering innovative web development, mobile application development and digital solutions to help businesses grow through technology."
     />
+    <meta name="twitter:image" content="https://wejagtech.com/assets/logo.jpeg" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,15 +52,34 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data -->
+    <!-- Structured Data (Schema.org Organization + WebSite) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "WeJAG Technologies",
-        "url": "https://wejag.com",
-        "slogan": "BUILD. INNOVATE. GROW.",
-        "description": "WeJAG Technologies is a technology solutions company focused on developing modern websites, mobile applications, software solutions, intelligent automation and digital products that help businesses grow."
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://wejagtech.com/#organization",
+            "name": "WeJAG Technologies",
+            "alternateName": ["WeJAG", "WeJAG Tech", "wejagtech"],
+            "url": "https://wejagtech.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://wejagtech.com/assets/logo.jpeg"
+            },
+            "slogan": "Code today, lead tomorrow.",
+            "description": "WeJAG Technologies is an emerging technology company delivering innovative web development, mobile application development and digital solutions to help businesses grow through technology."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://wejagtech.com/#website",
+            "url": "https://wejagtech.com/",
+            "name": "WeJAG Technologies",
+            "publisher": {
+              "@id": "https://wejagtech.com/#organization"
+            }
+          }
+        ]
       }
     </script>
   </head>

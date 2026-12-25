@@ -6,6 +6,14 @@ import reactHooks from 'eslint-plugin-react-hooks';
 export default [
   { ignores: ['dist', 'node_modules', 'api'] },
   {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      globals: globals.node,
+      sourceType: 'module',
+    },
+  },
+  {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 2022,

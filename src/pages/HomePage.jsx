@@ -86,10 +86,11 @@ export function HomePage({ heroReady = true }) {
   const prefersReducedMotion = useReducedMotion();
 
   useSEO({
-    title: 'Turn Ideas Into Reality',
+    title: 'WeJAG Technologies | Web Development, Mobile Apps & Digital Solutions',
     description:
-      'WeJAG Technologies builds modern websites, mobile applications, custom software, intelligent automation, and IT solutions that help businesses grow.',
+      'WeJAG Technologies is an emerging technology company delivering innovative web development, mobile application development and digital solutions to help businesses grow through technology.',
     path: '/',
+    exactTitle: true,
   });
 
   const { scrollYProgress } = useScroll({

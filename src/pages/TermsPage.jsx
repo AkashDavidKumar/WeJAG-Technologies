@@ -26,7 +26,7 @@ export function TermsPage() {
           <div>
             <h2 className="text-xl font-bold text-[#1A1E24]">1. Website Use</h2>
             <p className="mt-2">
-              By accessing https://wejag.com, you agree to use this website lawfully and not attempt
+              By accessing https://wejagtech.com/, you agree to use this website lawfully and not attempt
               to disrupt its availability, security, or contact services.
             </p>
           </div>

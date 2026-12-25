@@ -7,6 +7,7 @@ export default function NotFoundPage() {
     title: 'Page Not Found',
     description: 'The requested page could not be found on WeJAG Technologies.',
     path: '/404',
+    noindex: true,
   });
 
   return (

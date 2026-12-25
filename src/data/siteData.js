@@ -1,12 +1,12 @@
 export const COMPANY = {
   name: 'WeJAG Technologies',
   shortName: 'WeJAG',
-  tagline: 'BUILD. INNOVATE. GROW.',
+  tagline: 'Code today, lead tomorrow.',
   heroHeading: 'Turning Ideas Into Digital Reality.',
   heroSubtext:
-    'WeJAG Technologies builds innovative digital solutions that help businesses transform ideas into impactful technology.',
-  domain: 'https://wejag.com',
-  email: 'contact@wejag.com',
+    'WeJAG Technologies is an emerging technology company delivering innovative web development, mobile application development and digital solutions to help businesses grow through technology.',
+  domain: 'https://wejagtech.com',
+  email: 'contact@wejagtech.com',
   // Add official phone, physical address, and social URLs when finalized.
   socialLinks: [],
 };

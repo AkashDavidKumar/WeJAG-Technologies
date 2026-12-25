@@ -48,6 +48,12 @@ const NotFoundPage = React.lazy(() =>
 
 const INTRO_SESSION_KEY = 'wejag_intro_seen';
 const WELCOME_SESSION_KEY = 'wejag_welcome_seen';
+const BOT_REGEX = /Googlebot|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Sogou|facebookexternalhit|Twitterbot|LinkedInBot/i;
+
+function isSearchCrawler() {
+  if (typeof navigator === 'undefined') return false;
+  return BOT_REGEX.test(navigator.userAgent || '');
+}
 
 function PageLoader() {
   return (
@@ -102,6 +108,7 @@ export default function App() {
 
   const [showIntro, setShowIntro] = useState(() => {
     if (typeof window === 'undefined') return false;
+    if (isSearchCrawler()) return false;
     if (Date.now() < UNLOCK_TIME_MS) return false;
     try {
       return !window.sessionStorage.getItem(INTRO_SESSION_KEY);
@@ -112,6 +119,7 @@ export default function App() {
 
   const [showWelcome, setShowWelcome] = useState(() => {
     if (typeof window === 'undefined') return false;
+    if (isSearchCrawler()) return false;
     if (Date.now() < UNLOCK_TIME_MS) return false;
     try {
       const introSeen = Boolean(window.sessionStorage.getItem(INTRO_SESSION_KEY));
