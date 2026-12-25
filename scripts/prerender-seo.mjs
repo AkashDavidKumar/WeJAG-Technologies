@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
-const SITE_URL = 'https://wejagtech.com';
+const SITE_URL = 'https://www.wejagtech.com';
 
 const ROUTES = [
   {

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_URL = 'https://wejagtech.com';
+const SITE_URL = 'https://www.wejagtech.com';
 const DEFAULT_IMAGE = `${SITE_URL}/assets/logo.jpeg`;
 
 function setMetaTag(attrName, attrValue, content) {

@@ -5,7 +5,7 @@ export const COMPANY = {
   heroHeading: 'Turning Ideas Into Digital Reality.',
   heroSubtext:
     'WeJAG Technologies is an emerging technology company delivering innovative web development, mobile application development and digital solutions to help businesses grow through technology.',
-  domain: 'https://wejagtech.com',
+  domain: 'https://www.wejagtech.com',
   email: 'contact@wejagtech.com',
   // Add official phone, physical address, and social URLs when finalized.
   socialLinks: [],

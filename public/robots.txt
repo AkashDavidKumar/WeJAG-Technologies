@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wejagtech.com/sitemap.xml
+Sitemap: https://www.wejagtech.com/sitemap.xml
