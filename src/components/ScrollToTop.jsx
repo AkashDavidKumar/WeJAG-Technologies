@@ -27,7 +27,7 @@ export function ScrollToTop() {
       type="button"
       onClick={handleScrollUp}
       aria-label="Scroll to top"
-      className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#1B3B52] text-white shadow-glow-teal transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F5A623] hover:text-[#1A1E24]"
+      className="fixed bottom-24 right-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#1B3B52] text-white shadow-glow-teal transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F5A623] hover:text-[#1A1E24] md:bottom-6 md:right-6"
     >
       <ArrowUp className="h-5 w-5" aria-hidden="true" />
     </button>

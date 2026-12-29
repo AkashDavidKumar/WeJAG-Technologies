@@ -2,12 +2,7 @@ import React, { Suspense, useCallback, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MainLayout } from './layouts/MainLayout';
-import {
-  LaunchCountdownOverlay,
-  UNLOCK_TIME_MS,
-} from './components/LaunchCountdownOverlay';
 import { IntroVideoOverlay } from './components/IntroVideoOverlay';
-import { WelcomeOverlay } from './components/WelcomeOverlay';
 import { HomePage } from './pages/HomePage';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
@@ -47,7 +42,6 @@ const NotFoundPage = React.lazy(() =>
 );
 
 const INTRO_SESSION_KEY = 'wejag_intro_seen';
-const WELCOME_SESSION_KEY = 'wejag_welcome_seen';
 const BOT_REGEX = /Googlebot|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Sogou|facebookexternalhit|Twitterbot|LinkedInBot/i;
 
 function isSearchCrawler() {
@@ -104,43 +98,15 @@ function AnimatedRoutes({ heroReady }) {
 }
 
 export default function App() {
-  const [isLocked, setIsLocked] = useState(() => Date.now() < UNLOCK_TIME_MS);
-
   const [showIntro, setShowIntro] = useState(() => {
     if (typeof window === 'undefined') return false;
     if (isSearchCrawler()) return false;
-    if (Date.now() < UNLOCK_TIME_MS) return false;
     try {
       return !window.sessionStorage.getItem(INTRO_SESSION_KEY);
     } catch {
       return true;
     }
   });
-
-  const [showWelcome, setShowWelcome] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    if (isSearchCrawler()) return false;
-    if (Date.now() < UNLOCK_TIME_MS) return false;
-    try {
-      const introSeen = Boolean(window.sessionStorage.getItem(INTRO_SESSION_KEY));
-      const welcomeSeen = Boolean(window.sessionStorage.getItem(WELCOME_SESSION_KEY));
-      return introSeen && !welcomeSeen;
-    } catch {
-      return false;
-    }
-  });
-
-  const handleUnlock = useCallback(() => {
-    setIsLocked(false);
-    try {
-      window.sessionStorage.removeItem(INTRO_SESSION_KEY);
-      window.sessionStorage.removeItem(WELCOME_SESSION_KEY);
-    } catch {
-      // Ignore storage errors
-    }
-    setShowWelcome(false);
-    setShowIntro(true);
-  }, []);
 
   const handleIntroComplete = useCallback(() => {
     try {
@@ -149,36 +115,13 @@ export default function App() {
       // Ignore storage errors
     }
     setShowIntro(false);
-
-    try {
-      if (!window.sessionStorage.getItem(WELCOME_SESSION_KEY)) {
-        setShowWelcome(true);
-      }
-    } catch {
-      setShowWelcome(true);
-    }
   }, []);
-
-  const handleWelcomeComplete = useCallback(() => {
-    try {
-      window.sessionStorage.setItem(WELCOME_SESSION_KEY, 'true');
-    } catch {
-      // Ignore storage errors
-    }
-    setShowWelcome(false);
-  }, []);
-
-  // Until 2026-12-24 23:59:55, show only the interactive countdown (no logo reveal or site)
-  if (isLocked) {
-    return <LaunchCountdownOverlay onUnlock={handleUnlock} />;
-  }
 
   return (
     <BrowserRouter>
       <IntroVideoOverlay isOpen={showIntro} onComplete={handleIntroComplete} />
-      <WelcomeOverlay isOpen={showWelcome} onComplete={handleWelcomeComplete} />
       <MainLayout>
-        <AnimatedRoutes heroReady={!showIntro && !showWelcome} />
+        <AnimatedRoutes heroReady={!showIntro} />
       </MainLayout>
     </BrowserRouter>
   );

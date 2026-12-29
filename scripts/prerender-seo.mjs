@@ -99,11 +99,11 @@ function escapeHtml(str) {
 }
 
 function buildStaticFallback(route) {
-  return `<div id="root"><main style="font-family:system-ui,sans-serif;max-width:960px;margin:0 auto;padding:48px 20px;color:#1A1E24;"><h1>${escapeHtml(
+  return `<div id="root"></div><noscript><main style="font-family:system-ui,sans-serif;max-width:960px;margin:0 auto;padding:48px 20px;color:#1A1E24;"><h1>${escapeHtml(
     route.h1
   )}</h1><p>${escapeHtml(
     route.body
-  )}</p><nav aria-label="Primary"><a href="/">Home</a> | <a href="/about">About</a> | <a href="/services">Services</a> | <a href="/products">Products</a> | <a href="/industries">Industries</a> | <a href="/projects">Projects</a> | <a href="/our-process">Our Process</a> | <a href="/contact">Contact</a></nav></main></div>`;
+  )}</p><nav aria-label="Primary"><a href="/">Home</a> | <a href="/about">About</a> | <a href="/services">Services</a> | <a href="/products">Products</a> | <a href="/industries">Industries</a> | <a href="/projects">Projects</a> | <a href="/our-process">Our Process</a> | <a href="/contact">Contact</a></nav></main></noscript>`;
 }
 
 function main() {

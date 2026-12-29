@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react';
 
 export function PageHeader({ badge, title, description, breadcrumb }) {
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#112737] via-[#1B3B52] to-[#112737] py-14 text-white sm:py-20">
+    <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#112737] via-[#1B3B52] to-[#112737] pb-14 pt-24 text-white sm:pb-20 sm:pt-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-grid-dark bg-[size:40px_40px] opacity-50"
