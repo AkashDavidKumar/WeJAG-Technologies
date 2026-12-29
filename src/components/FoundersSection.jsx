@@ -5,7 +5,7 @@ const FOUNDERS = [
   {
     id: 'founder-1',
     name: 'Justin',
-    role: 'Co-Founder — Lab Administration, Networking & Teaching',
+    role: 'Founder — Lab Administration, Networking & Teaching',
     image: '/assets/justin%20founder-1.jpeg',
     imagePosition: 'object-top',
     education: 'BCA (Bachelor of Computer Applications)',
@@ -16,7 +16,7 @@ const FOUNDERS = [
   {
     id: 'founder-2',
     name: 'Akash',
-    role: 'Co-Founder — Full-Stack Developer',
+    role: 'Founder — Full-Stack Developer',
     image: '/assets/akash%20founder-2.jpeg',
     imagePosition: 'object-[0%_12%]',
     education: 'B.Sc Computer Science',
@@ -38,7 +38,7 @@ const FOUNDERS = [
   {
     id: 'founder-3',
     name: 'Gowtham',
-    role: 'Co-Founder — Junior Network Engineer',
+    role: 'Founder — Junior Network Engineer',
     image: '/assets/gowtham%20founder-3.jpeg',
     imagePosition: 'object-top',
     education: 'B.E. Networking',
