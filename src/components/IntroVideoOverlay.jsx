@@ -89,11 +89,11 @@ export function IntroVideoOverlay({ isOpen, onComplete }) {
       role="dialog"
       aria-modal="true"
       aria-label="WeJAG Technologies Brand Intro"
-      className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#F2F2F2] transition-opacity duration-500 ${
+      className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#EEEEEE] p-4 transition-opacity duration-500 ${
         isFadingOut ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
+      <div className="relative flex w-full max-w-4xl items-center justify-center overflow-hidden">
         {!hasError ? (
           <video
             ref={videoRef}
@@ -108,7 +108,8 @@ export function IntroVideoOverlay({ isOpen, onComplete }) {
                 setHasError(true);
               }
             }}
-            className="h-full w-full scale-[1.22] object-cover object-center"
+            style={{ clipPath: 'inset(9% 0% 9% 0%)' }}
+            className="h-auto w-full max-h-[80vh] object-contain"
             aria-label="WeJAG Technologies liquid-ink logo reveal video"
           >
             <source src="/videos/wejag-logo-reveal.webm" type="video/webm" />
